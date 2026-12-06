@@ -3,7 +3,7 @@ name: Deploy to Beta
 on:
   push:
     branches:
-      - v1.1.0
+      - develop
 
 concurrency:
   group: "deploy-beta"

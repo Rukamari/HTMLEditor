@@ -9,8 +9,8 @@
         "preview": "vite preview",
         "lint": "eslint .",
         "lint:fix": "eslint . --fix",
-        "format": "prettier --write .",
-        "format:check": "prettier --check ."
+        "make-pretty": "prettier --write .",
+        "make-pretty:check": "prettier --check ."
     },
     "repository": {
         "type": "git",

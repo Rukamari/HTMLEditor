@@ -41,7 +41,7 @@ All runtime dependencies are installed from npm and bundled by Vite - there are 
 
 ```text
 HTMLEditor/
-├── .github/workflows/        # GitHub Actions (Pages deploy + beta build)
+├── .github/workflows/        # GitHub Actions (CI, Pages deploy + beta build)
 ├── Build/                    # The application (Vite project)
 │   ├── index.html            # UI shell and all markup
 │   ├── src/                  # Application source (ES modules)
@@ -137,22 +137,15 @@ Shortcuts are ignored while typing in an input, textarea, or code editor.
 
 Run these from the `Build/` directory.
 
-| Command                | Description                              |
-| ---------------------- | ---------------------------------------- |
-| `npm run dev`          | Start the Vite dev server                |
-| `npm run build`        | Build the production bundle into `dist/` |
-| `npm run preview`      | Serve the production build locally       |
-| `npm run lint`         | Lint JavaScript with ESLint              |
-| `npm run lint:fix`     | Lint and auto-fix what ESLint can        |
-| `npm run format`       | Format files with Prettier               |
-| `npm run format:check` | Check formatting without writing changes |
-
-## Deployment
-
-GitHub Actions handles deployment:
-
-- **`.github/workflows/static.yml`** builds the app and deploys `Build/dist` to GitHub Pages on every push to `main` or `v1.1.0`.
-- **`.github/workflows/send-beta-build.yml`** packages the build and dispatches it to the beta repository on pushes to `v1.1.0`.
+| Command                     | Description                              |
+| --------------------------- | ---------------------------------------- |
+| `npm run dev`               | Start the Vite dev server                |
+| `npm run build`             | Build the production bundle into `dist/` |
+| `npm run preview`           | Serve the production build locally       |
+| `npm run lint`              | Lint JavaScript with ESLint              |
+| `npm run lint:fix`          | Lint and auto-fix what ESLint can        |
+| `npm run make-pretty:check` | Check formatting without writing changes |
+| `npm run make-pretty`       | Format files with Prettier               |
 
 ## Browser support
 
