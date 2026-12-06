@@ -9,11 +9,10 @@ import {
     selectElement,
 } from './elements.js';
 import { togglePropertiesPanel, updateSelectedElementProperties } from './properties.js';
-import { toggleDarkMode } from './theme.js';
+import { prefersDarkMode, toggleDarkMode } from './theme.js';
 import { handleKeyboardShortcuts, toggleShortcutsPanel } from './shortcuts.js';
 import { updateCodeHighlight } from './highlight.js';
 import { setupInteractJS } from './interaction.js';
-import { showToast } from './utils.js';
 
 // Initialize event listeners.
 export function initializeEventListeners() {
@@ -88,8 +87,7 @@ export function initializeEventListeners() {
 // Main initialization.
 export function bootstrap() {
     // Initialize theme
-    const savedTheme = localStorage.getItem('htmleditor-dark-mode');
-    if (savedTheme === 'true' || window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    if (prefersDarkMode()) {
         document.body.classList.add('dark-theme');
         state.isDarkMode = true;
         document.getElementById('themeToggle').checked = true;
@@ -101,6 +99,9 @@ export function bootstrap() {
 
     // Initialize event listeners
     initializeEventListeners();
+
+    // Restore saved work before starting autosave.
+    const canAutosave = loadProject({ startup: true });
 
     // Initialize interact.js
     setupInteractJS();
@@ -115,10 +116,9 @@ export function bootstrap() {
     addToHistory();
 
     // Auto-save
-    setInterval(() => {
-        saveProject();
-        showToast('Auto-saved project');
-    }, 30000);
+    if (canAutosave) {
+        setInterval(() => saveProject({ autosave: true }), 30000);
+    }
 
     // Initial preview
     updatePreview();

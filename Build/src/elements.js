@@ -7,7 +7,11 @@ import { updatePreview } from './preview.js';
 
 // Generate unique ID.
 export function generateId() {
-    return `element-${state.nextId++}`;
+    let id;
+    do {
+        id = `element-${state.nextId++}`;
+    } while (document.getElementById(id));
+    return id;
 }
 
 // Select element.
@@ -66,7 +70,7 @@ export function createNewElement(type) {
             styles.padding = '8px 15px';
             break;
         case 'image':
-            html = '<img src="/placeholder-150x100.svg" alt="placeholder">';
+            html = '<img src="./placeholder-150x100.svg" alt="placeholder">';
             styles.width = '152px';
             styles.height = '102px';
             break;
@@ -87,7 +91,7 @@ export function createNewElement(type) {
             html = '<label><input type="checkbox"> Checkbox</label>';
             break;
         case 'flexbox':
-            html = '<div><div>Item 1</div><div>Item 2</div><div>Item 3</div></div>';
+            html = '<div>Item 1</div><div>Item 2</div><div>Item 3</div>';
             styles.width = '300px';
             styles.height = '100px';
             styles.display = 'flex';
@@ -96,8 +100,7 @@ export function createNewElement(type) {
             styles.padding = '10px';
             break;
         case 'grid':
-            html =
-                '<div><div>Item 1</div><div>Item 2</div><div>Item 3</div><div>Item 4</div></div>';
+            html = '<div>Item 1</div><div>Item 2</div><div>Item 3</div><div>Item 4</div>';
             styles.width = '200px';
             styles.height = '200px';
             styles.display = 'grid';
@@ -116,16 +119,12 @@ export function createNewElement(type) {
             break;
     }
 
-    const styleStr = Object.entries(styles)
-        .map(([key, value]) => `${key}: ${value};`)
-        .join(' ');
-
     const element = document.createElement('div');
     element.className = 'element';
     element.id = id;
     element.dataset.type = type;
     element.innerHTML = html;
-    element.setAttribute('style', styleStr);
+    Object.assign(element.style, styles);
     element.setAttribute('data-x', parseInt(styles.left) || 0);
     element.setAttribute('data-y', parseInt(styles.top) || 0);
 
