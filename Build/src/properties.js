@@ -4,6 +4,7 @@ import { rgbToHex } from './utils.js';
 import { addResizeHandles } from './elements.js';
 import { addToHistory } from './history.js';
 import { updatePreview } from './preview.js';
+import DOMPurify from 'dompurify';
 
 // Update properties panel.
 export function updatePropertiesPanel() {
@@ -68,7 +69,7 @@ export function updateSelectedElementProperties(e) {
     if (input.id === 'propText' && text !== element.textContent.trim()) {
         element.textContent = text;
     } else if (input.id === 'propHTML' && html !== element.innerHTML.trim()) {
-        element.innerHTML = html;
+        element.innerHTML = DOMPurify.sanitize(html);
         addResizeHandles(element);
     }
 
