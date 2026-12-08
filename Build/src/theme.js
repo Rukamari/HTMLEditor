@@ -5,7 +5,7 @@ import { showToast } from './utils.js';
 
 export function prefersDarkMode() {
     try {
-        const savedTheme = localStorage.getItem('htmleditor-dark-mode');
+        const savedTheme = localStorage.getItem('tilora-dark-mode');
         return savedTheme === null
             ? window.matchMedia('(prefers-color-scheme: dark)').matches
             : savedTheme === 'true';
@@ -22,7 +22,7 @@ export function toggleDarkMode() {
     updateCodeHighlight(cssEditor, cssHighlight);
     updateCodeHighlight(jsEditor, jsHighlight);
     try {
-        localStorage.setItem('htmleditor-dark-mode', state.isDarkMode);
+        localStorage.setItem('tilora-dark-mode', state.isDarkMode);
         showToast(state.isDarkMode ? 'Dark mode activated' : 'Light mode activated');
     } catch (error) {
         console.warn('Unable to save the theme preference:', error);

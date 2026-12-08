@@ -40,7 +40,7 @@ function restoreSnapshot(snapshot) {
 // Save project.
 export function saveProject({ autosave = false } = {}) {
     try {
-        localStorage.setItem('htmlEditorProject', JSON.stringify(createSnapshot()));
+        localStorage.setItem('tiloraProject', JSON.stringify(createSnapshot()));
         updatePreview();
         showToast(autosave ? 'Auto-saved project' : 'Project saved successfully');
         document.querySelector('.autosave-indicator').textContent =
@@ -54,7 +54,7 @@ export function saveProject({ autosave = false } = {}) {
 // Load project.
 export function loadProject({ startup = false } = {}) {
     try {
-        const savedProject = localStorage.getItem('htmlEditorProject');
+        const savedProject = localStorage.getItem('tiloraProject');
         if (savedProject === null) {
             if (!startup) showToast('No saved project found');
             return true;

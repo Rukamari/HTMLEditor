@@ -1,5 +1,5 @@
 {
-    "name": "htmleditor",
+    "name": "tilora",
     "version": "1.1.0",
     "description": "A web-based, drag-and-drop HTML editor.",
     "type": "module",
@@ -14,14 +14,14 @@
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/Rukamari/HTMLEditor.git"
+        "url": "git+https://github.com/Rukamari/Tilora.git"
     },
     "author": "NellowTCS",
     "license": "MIT",
     "bugs": {
-        "url": "https://github.com/Rukamari/HTMLEditor/issues"
+        "url": "https://github.com/Rukamari/Tilora/issues"
     },
-    "homepage": "https://github.com/Rukamari/HTMLEditor#readme",
+    "homepage": "https://github.com/Rukamari/Tilora#readme",
     "devDependencies": {
         "@eslint/js": "^9.0.0",
         "@vite-pwa/assets-generator": "^1.0.1",
