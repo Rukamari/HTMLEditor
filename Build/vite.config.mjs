@@ -9,8 +9,8 @@ export default defineConfig({
             registerType: 'autoUpdate',
             includeAssets: ['robots.txt'],
             manifest: {
-                name: 'HTMLEditor',
-                short_name: 'HTMLEditor',
+                name: 'Tilora',
+                short_name: 'Tilora',
                 start_url: './',
                 display: 'standalone',
                 theme_color: '#00bfff',

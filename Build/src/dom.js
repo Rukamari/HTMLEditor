@@ -1,5 +1,5 @@
 // Cached references to frequently used DOM elements.
-export const canvas = document.getElementById('htmlEditor');
+export const canvas = document.getElementById('tilora');
 export const preview = document.getElementById('preview');
 export const propertiesPanel = document.getElementById('propertiesPanel');
 export const toast = document.getElementById('toast');

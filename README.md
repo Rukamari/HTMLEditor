@@ -1,8 +1,8 @@
-# HTMLEditor
+# Tilora
 
 A browser-only, drag-and-drop HTML editor for building and prototyping web layouts. Drop elements onto a canvas, edit the generated HTML, CSS, and JavaScript, and watch the result update live in an iframe preview. Everything runs client-side, and the app can be installed as a PWA for offline use.
 
-**[Live Demo](https://rukamari.github.io/HTMLEditor/)**
+**[Live Demo](https://rukamari.github.io/Tilora/)**
 
 ## Features
 
@@ -23,8 +23,10 @@ A browser-only, drag-and-drop HTML editor for building and prototyping web layou
 
 | Light Theme                                                                                                                             | Dark Theme                                                                                                                             |
 | --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| <img width="1280" alt="HTMLEditor light theme" src="https://github.com/user-attachments/assets/206b0c2e-705d-4ea1-89c0-02c6568a7744" /> | <img width="1280" alt="HTMLEditor dark theme" src="https://github.com/user-attachments/assets/bbf73206-83ca-45bd-b221-6b0f9ce20aa0" /> |
-<img width="1280" alt="HTMLEditor canvas" src="https://github.com/user-attachments/assets/09ba795b-fad9-4e20-a06a-89a8568eeb56" />
+| <img width="1675" height="943" alt="Tilora light theme" src="https://github.com/user-attachments/assets/afe60dbe-3c4f-4887-a6df-f39a7ca0240b" /> | <img width="1675" height="943" alt="Tilora dark theme" src="https://github.com/user-attachments/assets/5004db0b-4a25-4fd8-9050-a835916f980f" /> |
+
+<img width="1675" height="943" alt="Screenshot 2026-12-05 8 58 41 PM" src="https://github.com/user-attachments/assets/6cc8a0c2-2486-474e-8826-5362ec0ba052" />
+
 
 ## Tech stack
 
@@ -40,7 +42,7 @@ All runtime dependencies are installed from npm and bundled by Vite - there are 
 ## Project structure
 
 ```text
-HTMLEditor/
+Tilora/
 ├── .github/workflows/        # GitHub Actions (CI, Pages deploy + beta build)
 ├── Build/                    # The application (Vite project)
 │   ├── index.html            # UI shell and all markup
@@ -101,7 +103,7 @@ npm run preview
 
 ### Use the hosted version
 
-Open the **[Live Demo](https://rukamari.github.io/HTMLEditor/)** and start dragging elements onto the canvas.
+Open the **[Live Demo](https://rukamari.github.io/Tilora/)** and start dragging elements onto the canvas.
 
 ## Usage
 
@@ -164,7 +166,7 @@ Please describe your changes clearly and keep the existing style and structure.
 
 ## Issues
 
-Found a bug or have a feature request? Open an [issue](https://github.com/Rukamari/HTMLEditor/issues) with a clear description, reproduction steps, and screenshots or error messages where relevant.
+Found a bug or have a feature request? Open an [issue](https://github.com/Rukamari/Tilora/issues) with a clear description, reproduction steps, and screenshots or error messages where relevant.
 
 ## License
 
